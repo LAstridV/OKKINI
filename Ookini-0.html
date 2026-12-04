@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ookini | Café de Especialidad</title>
+  
+  <style>
+    /* RESET & BASE STYLES */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      color: #1a202c;
+      background-color: #f8f7fb;
+    }
+
+    body {
+      line-height: 1.6;
+    }
+
+    /* PALETA DE COLORES OOKINI */
+    :root {
+      --ookini-navy: #1A233A;
+      --ookini-navy-light: #2D3A58;
+      --ookini-lilac: #C8B6E2;
+      --ookini-lilac-dark: #7B52AB;
+      --ookini-lavender: #E6E6FA;
+      --ookini-bg: #F8F7FB;
+      --ookini-white: #FFFFFF;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* NAVBAR */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      z-index: 1000;
+      height: 70px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--ookini-navy), var(--ookini-lilac-dark));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ookini-navy);
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ookini-lilac-dark);
+      font-weight: 600;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #4a5568;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--ookini-lilac-dark);
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background-color: var(--ookini-navy);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--ookini-navy-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: white;
+      color: var(--ookini-navy);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background-color: #f1f5f9;
+    }
+
+    .btn-lilac {
+      background-color: var(--ookini-lilac-dark);
+      color: white;
+    }
+
+    .btn-lilac:hover {
+      background-color: var(--ookini-navy);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 140px 0 80px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--ookini-lavender) 60%, var(--ookini-bg) 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: white;
+      border: 1px solid var(--ookini-lilac);
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--ookini-navy);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .dot-green {
+      width: 8px;
+      height: 8px;
+      background-color: #10b981;
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      line-height: 1.15;
+      color: var(--ookini-navy);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--ookini-lilac-dark);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #4a5568;
+      margin-bottom: 30px;
+      max-width: 520px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 30px;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 20px;
+    }
+
+    .stat-number {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ookini-navy);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .hero-img-card {
+      width: 100%;
+      height: 440px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+      border: 4px solid white;
+    }
+
+    .hero-img-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* SECTIONS COMMON */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 50px;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ookini-lilac-dark);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+      color: var(--ookini-navy);
+      margin-bottom: 12px;
+    }
+
+    /* MENU SECTION */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+    }
+
+    .card-img {
+      height: 180px;
+      width: 100%;
+      position: relative;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--ookini-navy);
+      color: white;
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .card-badge-green {
+      background: #059669;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ookini-navy);
+    }
+
+    .card-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ookini-lilac-dark);
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+
+    .card-footer {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    /* RESERVAS BLOCK */
+    .reserva-box {
+      background: linear-gradient(135deg, var(--ookini-navy), var(--ookini-navy-light));
+      border-radius: 28px;
+      padding: 48px;
+      color: white;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .reserva-info h2 {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .reserva-info p {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .availability-pill {
+      background: rgba(255,255,255,0.1);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .availability-pill span {
+      display: block;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .availability-pill strong {
+      font-size: 20px;
+      color: var(--ookini-lilac);
+    }
+
+    .form-card {
+      background: white;
+      color: #1a202c;
+      padding: 28px;
+      border-radius: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .methods-select {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .method-option {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .method-option input {
+      display: none;
+    }
+
+    .method-option:has(input:checked) {
+      border-color: var(--ookini-lilac-dark);
+      background-color: var(--ookini-lavender);
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #0f172a;
+      color: #94a3b8;
+      padding: 40px 0;
+      font-size: 13px;
+    }
+
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero-grid, .reserva-box {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#inicio" class="logo">
+        <div class="logo-icon">大</div>
+        <div>
+          <div class="logo-text">Ookini</div>
+          <div class="logo-sub">Specialty Coffee</div>
+        </div>
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Sobre Ookini</a></li>
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="#reservas">Reservas</a></li>
+          <li><a href="#contacto">Ubicación</a></li>
+        </ul>
+      </nav>
+
+      <a href="#reservas" class="btn btn-primary">Reservar Filtrado</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">
+          <span class="dot-green"></span>
+          Abierto hoy de 8:00 a. m. a 8:00 p. m.
+        </div>
+        <h1>El arte de tomar café <br><span>sin prisa y con gratitud.</span></h1>
+        <p>Preparaciones artesanales en mesa, prensa francesa libre a toda hora y catas semanales guiadas en la Calle 10 con Carrera 35.</p>
+        
+        <div class="hero-buttons">
+          <a href="#reservas" class="btn btn-primary">Reservar Método Especial</a>
+          <a href="#menu" class="btn btn-secondary">Ver la Carta</a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <span class="stat-number">50 tazas</span>
+            <span class="stat-label">Máximo especial/día</span>
+          </div>
+          <div>
+            <span class="stat-number">2 tazas</span>
+            <span class="stat-label">Límite por persona</span>
+          </div>
+          <div>
+            <span class="stat-number">$3 USD</span>
+            <span class="stat-label">Prensa Walk-in</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-img-card">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1000&q=80" alt="Método V60 en Ookini">
+      </div>
+    </div>
+  </section>
+
+  <!-- MENÚ SECTION -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-tag">Nuestra Carta</span>
+        <h2>Métodos de Extracción</h2>
+        <p style="font-size: 13px; color: #64748b;">Precios expresados en USD para audiencia local e internacional.</p>
+      </div>
+
+      <div class="menu-grid">
+        
+        <!-- V60 -->
+        <div class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80" alt="V60">
+            <span class="card-badge">Reserva</span>
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <span class="card-title">V60 Pour Over</span>
+              <span class="card-price">$5 USD</span>
+            </div>
+            <p class="card-desc">Vertido suave en cono cónico. Taza limpia de acidez vibrante y perfil aromático muy definido.</p>
+            <div class="card-footer">
+              <span>Máx. 2 tazas/persona</span>
+              <span>Filtrado Lento</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kyoto Drip -->
+        <div class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80" alt="Kyoto Drip">
+            <span class="card-badge">Reserva</span>
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <span class="card-title">Kyoto Drip</span>
+              <span class="card-price">$7 USD</span>
+            </div>
+            <p class="card-desc">Gota a gota en frío durante 8 a 12 horas. Cuerpo sedoso, dulzor natural y toque licoroso.</p>
+            <div class="card-footer">
+              <span>Máx. 2 tazas/persona</span>
+              <span>Extracción Fría</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Siphon -->
+        <div class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Siphon">
+            <span class="card-badge">Reserva</span>
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <span class="card-title">Siphon Japonés</span>
+              <span class="card-price">$8 USD</span>
+            </div>
+            <p class="card-desc">Infusión por vacío de vapor. Una puesta en escena visual y una taza de enorme sofisticación.</p>
+            <div class="card-footer">
+              <span>Máx. 2 tazas/persona</span>
+              <span>En Mesa</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prensa Francesa -->
+        <div class="card" style="border: 2px solid var(--ookini-lilac);">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1520970014086-2208d157c9e2?auto=format&fit=crop&w=600&q=80" alt="Prensa Francesa">
+            <span class="card-badge card-badge-green">Walk-In</span>
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <span class="card-title">Prensa Francesa</span>
+              <span class="card-price" style="color: #059669;">$3 USD</span>
+            </div>
+            <p class="card-desc">Extracción directa por inmersión. Cuerpo completo y disponibilidad continua sin previa reserva.</p>
+            <div class="card-footer" style="color: #059669; font-weight: 600;">
+              <span>Disponible siempre</span>
+              <span>Sin límite</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVAS SECTION -->
+  <section id="reservas">
+    <div class="container">
+      <div class="reserva-box">
+        <div class="reserva-info">
+          <span class="section-tag" style="color: var(--ookini-lilac);">Módulo de Reservas</span>
+          <h2>Asegura tu método especial</h2>
+          <p>Solo preparamos un máximo de 50 tazas especiales al día para dedicar a cada filtrado la temperatura y paciencia exacta.</p>
+          
+          <div class="availability-pill">
+            <span>Disponibilidad estimada hoy:</span>
+            <strong>34 / 50 tazas libres</strong>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form onsubmit="alert('Reserva enviada exitosamente para Ookini'); return false;">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" class="form-control" placeholder="Tu nombre" required>
+              </div>
+              <div class="form-group">
+                <label>Teléfono</label>
+                <input type="tel" class="form-control" placeholder="WhatsApp" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Selecciona Método</label>
+              <div class="methods-select">
+                <label class="method-option">
+                  <input type="radio" name="m" value="5" checked onchange="calcTotal()">
+                  <strong>V60</strong><br>$5 USD
+                </label>
+                <label class="method-option">
+                  <input type="radio" name="m" value="7" onchange="calcTotal()">
+                  <strong>Kyoto</strong><br>$7 USD
+                </label>
+                <label class="method-option">
+                  <input type="radio" name="m" value="8" onchange="calcTotal()">
+                  <strong>Siphon</strong><br>$8 USD
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Cantidad (Máximo 2 por persona)</label>
+              <select id="cupsSelect" class="form-control" onchange="calcTotal()">
+                <option value="1">1 Taza</option>
+                <option value="2">2 Tazas (Límite Máximo)</option>
+              </select>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+              <div>
+                <span style="font-size: 11px; color: #64748b; display: block;">Total estimado:</span>
+                <strong id="priceLabel" style="font-size: 22px; color: var(--ookini-navy);">$5 USD</strong>
+              </div>
+              <button type="submit" class="btn btn-lilac">Confirmar Reserva</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contacto">
+    <div class="container footer-flex">
+      <div>
+        <strong style="color: white; font-size: 16px;">Ookini Specialty Coffee</strong>
+        <p>Calle 10 con Carrera 35, Esquina • 8:00 a. m. a 8:00 p. m.</p>
+      </div>
+      <p>© 2026 Ookini. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    function calcTotal() {
+      const price = parseFloat(document.querySelector('input[name="m"]:checked').value);
+      const cups = parseInt(document.getElementById('cupsSelect').value);
+      document.getElementById('priceLabel').textContent = `$${price * cups} USD`;
+    }
+  </script>
+</body>
+</html>

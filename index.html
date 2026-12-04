@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ookini | Café de Especialidad</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Ookini</h1>
+        <h2>Café de especialidad</h2>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#metodos">Menú</a>
+            <a href="#testimonios">Testimonios</a>
+            <a href="#contacto">Contacto</a>
+            <a href="#contacto" class="nav-cta">Reservar filtrado</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero page-section active" id="inicio">
+            <div class="hero-content">
+                <p class="hero-status">● Abierto hoy de 8:00 a. m. a 8:00 p. m.</p>
+
+                <h2>
+                    Momentos para compartir
+                    <span>aromas, sabores y gratitud.</span>
+                </h2>
+
+                <p class="hero-description">
+                    Preparaciones artesanales en mesa, prensa francesa libre a toda hora
+                    y catas semanales guiadas en la Calle 10 con Carrera 35.
+                </p>
+
+                <div class="hero-buttons">
+                    <a class="hero-button primary" href="#contacto">Reservar método especial</a>
+                    <a class="hero-button secondary" href="#metodos">Ver la carta</a>
+                </div>
+
+                <div class="hero-facts">
+                    <div><strong id="tazas-disponibles">100 tazas</strong><span>Máximo especial/día</span></div>
+                    <div><strong>5 tazas</strong><span>Límite por persona</span></div>
+                    <div><strong>$3 USD</strong><span>Prensa Walk-in</span></div>
+                </div>
+            </div>
+
+            <img class="hero-image" src="Inicio.jpg" alt="Taza de café de especialidad">
+        </section>
+        <section class="page-section" id="nosotros">
+            <div class="nosotros-layout">
+                <div class="nosotros-texto">
+                    <h2>Más que Café, una Experiencia</h2>
+                        <p>En japonés, "Ookini" significa gracias, una palabra que inspira cada detalle de nuestro espacio. Para
+                        nosotros, el café es una experiencia que conecta personas, historias y momentos.</p>
+
+                        <p> Trabajamos con cafés de especialidad y métodos de extracción lenta porque creemos que las mejores
+                        cosas
+                        de la vida merecen tiempo. Cada preparación busca resaltar la identidad única de cada grano,
+                        revelando
+                        aromas, matices y sabores que cuentan su origen.
+                        </p>
+                        <p> Aquí, cada taza se sirve con dedicación, respeto y gratitud. Queremos que encuentres un lugar para
+                        detenerte, disfrutar el momento y redescubrir el placer de un café preparado con intención.</p>
+                </div>
+                <img
+                class="nosotros-image"
+                src="image_4d50765b.jpg"
+                alt="Interior de la cafetería Ookini">
+            </div>
+        </section>
+    <section class="page-section" id="metodos">
+        <div id="producto-destacado" class="featured-product" hidden>
+    <div class="featured-product-image">
+        <img id="producto-imagen" src="" alt="">
+        <span id="producto-etiqueta" class="featured-product-badge"></span>
+    </div>
+
+    <div class="featured-product-content">
+        <div class="featured-product-header">
+            <h3 id="producto-nombre"></h3>
+            <span id="producto-precio" class="featured-product-price"></span>
+        </div>
+
+        <p id="producto-descripcion"></p>
+
+        <div class="featured-product-footer">
+            <span id="producto-dato-izquierdo"></span>
+            <span id="producto-dato-derecho"></span>
+        </div>
+    </div>
+</div>
+            <h2>Métodos de preparación</h2>
+            <div class="cards-grid">
+                <article class="card">
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/736x/13/b3/fb/13b3fb4b004e2bf1ba228d2343d51c5f.jpg"
+                            alt="Café preparado con el método V60">
+                        <span class="card-badge">Filtrado</span>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="card-header">
+                            <h3>V60</h3>
+                            <span class="card-price">$5 USD</span>
+                        </div>
+
+                        <p>Filtrado por goteo con molienda media. El agua cae despacio sobre el café durante tres
+                            minutos y arrastra notas limpias y brillantes. Es el método más versátil de la barra y el
+                            mejor para descubrir la personalidad de un grano nuevo.</p>
+
+                        <div class="card-footer">
+                            <span>Máx. 2 tazas/persona</span>
+                            <span>Filtrado lento</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/1200x/20/21/4c/20214ce2335eb84c421a535904f1881f.jpg" alt="Café preparado para Kyoto Drip">
+                        <span class="card-badge">Extracción lenta</span>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="card-header">
+                            <h3>Kyoto Drip</h3>
+                            <span class="card-price">$7 USD</span>
+                        </div>
+
+                        <p>Extracción en frío gota a gota durante ocho horas. Molienda media gruesa, agua a temperatura
+                            ambiente, paciencia japonesa. El resultado es un café denso, dulce y con muy poca acidez. Lo
+                            dejamos preparándose desde la noche anterior.</p>
+
+                        <div class="card-footer">
+                            <span>Preparación: 8 horas</span>
+                            <span>Café frío</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/736x/3b/f1/6a/3bf16affe7168b73af83759d11f151e9.jpg"
+                            alt="Café preparado con el método de sifón japonés">
+                        <span class="card-badge">Método de vacío</span>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="card-header">
+                            <h3>Sipho japonés</h3>
+                            <span class="card-price">$8 USD</span>
+                        </div>
+
+                        <p>Método de vacío con molienda media fina. El agua sube por presión, se mezcla con el café
+                            durante un minuto, y baja filtrada cuando se apaga la llama. Tarda cuatro minutos en total y
+                            produce una taza limpia y aromática.</p>
+
+                        <div class="card-footer">
+                            <span>Preparación: 4 minutos</span>
+                            <span>Taza aromática</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/736x/4b/a3/d1/4ba3d138fa467f0e9d4d130ff008ab51.jpg"
+                            alt="Café preparado en prensa francesa">
+                        <span class="card-badge">Sin reserva</span>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="card-header">
+                            <h3>Prensa francesa</h3>
+                            <span class="card-price">$6 USD</span>
+                        </div>
+
+                        <p>Inmersión total con molienda gruesa durante cuatro minutos. Sin filtro de papel, los aceites
+                            del café pasan a la taza y construyen un cuerpo redondo y robusto. Es nuestro único método
+                            sin reserva, listo apenas lo pides.</p>
+
+                        <div class="card-footer">
+                            <span>Preparación: 4 minutos</span>
+                            <span>Cuerpo robusto</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <a class="reserve-button" href="https://wa.me/573046063369?text=Hola,%20quiero%20reservar%20una%20mesa"
+                target="_blank" rel="noopener">
+                Reservar una mesa
+            </a>
+        </section>
+        <section class="page-section" id="testimonios">
+            <h2>Lo que dicen nuestros clientes</h2>
+            <div class="testimonials-grid">
+                <article class="testimonial">
+                    <p>“Un café delicioso y un lugar perfecto para disfrutar con calma.”</p>
+                    <h3>— Ana</h3>
+                </article>
+
+                <article class="testimonial">
+                    <p>“Me encantó probar el Kyoto Drip. Se nota el cuidado en cada taza.”</p>
+                    <h3>— Carlos</h3>
+                </article>
+
+                <article class="testimonial">
+                    <p>“Un espacio acogedor y una experiencia diferente.”</p>
+                    <h3>— Laura</h3>
+                </article>
+            </div>
+        </section>
+    </main>
+
+   <footer class="page-section" id="contacto">
+    <div class="contact-layout">
+
+        <div class="contact-visual">
+            <img
+                class="contact-image"
+                src="image_4d50765b.jpg"
+                alt="Barra de Ookini, café de especialidad"
+                width="400"
+                height="200">
+
+            <p>Abrimos todos los días de 8 a. m. a 8 p. m.</p>
+        </div>
+
+        <div class="contact-content">
+            <h2>Escríbenos</h2>
+
+            <form class="contact-form">
+                <label for="nombre">Tu nombre</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Escribe tu nombre"
+                    required>
+
+                <label for="correo">Tu correo</label>
+                <input
+                    type="email"
+                    id="correo"
+                    name="correo"
+                    placeholder="tunombre@correo.com"
+                    required>
+
+                <label for="mensaje">Tu mensaje</label>
+                <textarea
+                    id="mensaje"
+                    name="mensaje"
+                    rows="4"
+                    placeholder="¿En qué podemos ayudarte?"
+                    required></textarea>
+
+                <button type="button">Enviar mensaje</button>
+            </form>
+
+            <a
+                href="https://wa.me/573046063369"
+                target="_blank"
+                rel="noopener"
+                class="whatsapp-btn">
+                <svg
+                    class="whatsapp-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path
+                        fill="currentColor"
+                        d="M20.52 3.48A11.84 11.84 0 0 0 12.04 0C5.5 0 .17 5.32.17 11.87c0 2.1.55 4.16 1.6 5.97L0 24l6.34-1.66a11.87 11.87 0 0 0 5.69 1.45h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.15-3.4-8.43ZM12.04 21.77h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.76.99 1-3.67-.23-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.83 9.83 0 0 1 2.89 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.41c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.06 2.89 1.21 3.09c.15.2 2.09 3.19 5.07 4.47.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z" />
+                </svg>
+                Chatea con nosotros
+            </a>
+            
+        </div>
+
+    </div>
+</footer>
+    <script src="navegacion.js"></script>
+</body>
+
+</html>
